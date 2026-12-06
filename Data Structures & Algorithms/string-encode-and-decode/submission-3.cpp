@@ -1,0 +1,30 @@
+class Solution {
+public:
+
+    string encode(vector<string>& strs) {
+        string ans = "";
+        for(int i=0;i<strs.size();i++)
+        {
+            ans += to_string(strs[i].size())+"#"+strs[i];
+        }
+        return ans;
+    }
+
+    vector<string> decode(string s) {
+        vector<string> ans;
+        int i = 0;
+        while(i < s.size())
+        {
+            int j = i;
+            while(s[j] != '#')
+            {
+                j++;
+            }
+            int length = stoi(s.substr(i, j-i));
+            string temp = s.substr(j+1, length);
+            ans.push_back(temp);
+            i = j+length+1;
+        }
+        return ans;
+    }
+};
