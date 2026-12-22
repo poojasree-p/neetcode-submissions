@@ -1,15 +1,14 @@
 class Solution {
 public:
     bool hasDuplicate(vector<int>& nums) {
-        unordered_map<int, int> m;
+        unordered_set<int> s;
         for(int i=0;i<nums.size();i++)
         {
-            m[nums[i]]++;
-            if(m[nums[i]] > 1)
-            {
-                return true;
-                break;
-            }
+            s.insert(nums[i]);
+        }
+        if(s.size() != nums.size())
+        {
+            return true;
         }
         return false;
     }
